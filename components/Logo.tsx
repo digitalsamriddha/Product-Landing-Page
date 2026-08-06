@@ -1,0 +1,2 @@
+import Link from "next/link";
+export function Logo() { return <Link href="/" className="inline-flex items-center gap-2.5" aria-label="Power Volta home"><span className="grid h-10 w-10 place-items-center rounded-xl bg-cyan-400 text-xl font-black text-slate-950 shadow-lg shadow-cyan-400/20">ϟ</span><span className="text-lg font-extrabold tracking-tight">POWER <i className="not-italic text-cyan-300">VOLTA</i></span></Link>; }

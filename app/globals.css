@@ -1,0 +1,6 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base { html { scroll-behavior:smooth } body { @apply bg-slate-950 text-slate-100 antialiased; } }
+@layer components { .shell { @apply mx-auto w-full max-w-6xl px-5 md:px-8; } .eyebrow { @apply text-xs font-bold uppercase tracking-[.22em] text-cyan-300; } .btn-primary { @apply inline-flex items-center justify-center rounded-xl bg-cyan-400 px-5 py-3 font-bold text-slate-950 transition hover:bg-cyan-300 focus:outline-none focus:ring-2 focus:ring-cyan-300; } .btn-outline { @apply inline-flex items-center justify-center rounded-xl border border-slate-600 px-5 py-3 font-bold transition hover:border-cyan-300 hover:text-cyan-200; } .card { @apply rounded-3xl border border-white/10 bg-white/[.04] shadow-2xl shadow-black/20; } }

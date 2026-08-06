@@ -1,0 +1,7 @@
+"use client";
+import Link from "next/link";
+import { useEffect,useState } from "react";
+import { Logo } from "../../components/Logo";
+import { money } from "../../lib/catalog";
+type O={orderId:string;productName:string;quantity:number;total:number};
+export default function ThankYou(){const [order,setOrder]=useState<O|null>(null);useEffect(()=>{const v=sessionStorage.getItem('power-volta-order');if(v)setOrder(JSON.parse(v))},[]);return <main className="min-h-screen"><header className="shell flex h-20 items-center border-b border-white/10"><Logo/></header><section className="shell grid min-h-[70vh] place-items-center py-12"><div className="card max-w-xl p-8 text-center md:p-12"><div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-cyan-400 text-3xl text-slate-950">✓</div><p className="eyebrow mt-6">Order received</p><h1 className="mt-3 text-4xl font-extrabold">Thank you for your order!</h1><p className="mt-5 leading-7 text-slate-300">Our sales representative will call you soon to confirm your order.</p>{order&&<div className="mt-7 rounded-2xl bg-slate-900 p-5 text-left text-sm"><p className="text-slate-400">Order ID: <b className="text-white">{order.orderId}</b></p><p className="mt-3 flex justify-between"><span>{order.productName} × {order.quantity}</span><b>{money(order.total)}</b></p><p className="mt-3 text-cyan-300">Payment method: Cash On Delivery</p></div>}<Link href="/" className="btn-primary mt-8">Back to Home</Link></div></section></main>}
